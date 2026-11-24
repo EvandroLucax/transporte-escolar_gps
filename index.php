@@ -1,6 +1,6 @@
 <?php
 $rotas = ['create' => '/view/usuario/create.php', 
-        'cliente' => '/cliente/clientCadastro.php',
+        'cliente' => '/cliente/clienteCadastro.php',
         'inicio' => '/home/inicio.php',
         'listUser' => '/view/usuario/list_usuario.php',
         'listClient' => '/cliente/cliente_list.php'];
