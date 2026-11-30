@@ -38,3 +38,24 @@ if (modal) {
         }
     });
 }
+
+const menuButton = document.querySelector('#menu-toggle');
+if (menuButton) {
+    const navigation = document.querySelector('#menu-principal');
+    const narrow = matchMedia('(max-width:680px)');
+    const container = menuButton.parentElement;
+    function menu(open) {
+        container.hidden = !narrow.matches;
+        navigation.hidden = narrow.matches && !open;
+        menuButton.setAttribute('aria-expanded', String(narrow.matches && open));
+    }
+    menuButton.addEventListener('click', () => menu(navigation.hidden));
+    navigation.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && narrow.matches) {
+            menu(false);
+            menuButton.focus();
+        }
+    });
+    narrow.addEventListener('change', () => menu(false));
+    menu(false);
+}

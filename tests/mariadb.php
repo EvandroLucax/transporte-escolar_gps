@@ -99,6 +99,8 @@ try {
     $onibus->delete($busId);
     $rotas->delete($routeId);
     check($rotas->find($routeId) === null && count($rotas->all()) === 3, 'exclusão de dependências libera rota');
+    require __DIR__ . '/portal-mariadb.php';
+    testarPortal($db);
     echo "\n$checks verificações passaram no MariaDB.\n";
 } finally {
     if ($created) {

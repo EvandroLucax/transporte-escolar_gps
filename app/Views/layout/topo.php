@@ -18,7 +18,8 @@
         <?php elseif ($ativa!=='login'): ?><a href="<?= e(url_tei('login')) ?>">Entrar</a><?php endif; ?></div>
     </div>
     <?php if ($ativa!=='login'): ?>
-    <nav class="wrap nav" aria-label="Navegação principal">
+    <div class="wrap menu-mobile" hidden><button id="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false">Menu <span aria-hidden="true">▾</span></button></div>
+    <nav id="menu-principal" class="wrap nav" aria-label="Navegação principal">
     <?php foreach (['inicio'=>'Início','acompanhar'=>'Acompanhar','rotas'=>'Rotas','pontos'=>'Pontos','onibus'=>'Ônibus',
         'avisos'=>'Avisos','veiculos'=>'Veículos','motoristas'=>'Motoristas','alunos'=>'Alunos'] as $key=>$label):
         if (isset($user) && $user['perfil']!=='gestao' && in_array($key,['veiculos','motoristas','alunos'],true)) { continue; } ?>
