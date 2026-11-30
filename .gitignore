@@ -1,0 +1,6 @@
+/config/database.local.php
+/.env
+/vendor/
+/outputs/
+/tests/.tmp/
+*.log
