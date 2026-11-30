@@ -2,22 +2,13 @@
 declare(strict_types=1);
 $databaseError = $databaseError ?? false;
 $methodError = $methodError ?? false;
+require_once ROOT_PATH . '/app/Core/web.php';
+$titulo = 'Acompanhar ônibus';
+$ativa = 'acompanhar';
+require ROOT_PATH . '/app/Views/layout/topo.php';
 ?>
-<!doctype html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Acompanhar ônibus · Transporte Escolar Inteligente</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/acompanhamento.css" rel="stylesheet">
-</head>
-<body>
-<main class="tracking-container" id="conteudo">
-    <div class="page-heading">
-        <div><p class="eyebrow">TRANSPORTE ESCOLAR INTELIGENTE</p><h1>Acompanhar ônibus</h1><p>Selecione sua rota e seu ponto para explorar a previsão.</p></div>
-        <span class="demo-pill">Simulação</span>
-    </div>
+<main class="wrap page tracking-container" id="conteudo">
+    <div class="intro"><div><p class="kicker">Organização do transporte</p><h1>Acompanhar ônibus</h1><p>Selecione sua rota e seu ponto para explorar a previsão.</p></div></div>
     <p class="notice"><strong>Movimento e horários fictícios.</strong> Rotas, pontos e ônibus vêm do banco de dados. O circuito é ilustrativo, sem escala ou GPS real.</p>
 <?php if ($methodError): ?>
     <section class="panel empty-state"><h2>Método não permitido</h2><p>Abra esta página pelo navegador para consultar o acompanhamento.</p></section>
@@ -60,5 +51,4 @@ $methodError = $methodError ?? false;
     <script src="assets/js/simulacao.js" defer></script>
 <?php endif; ?>
 </main>
-</body>
-</html>
+<?php require ROOT_PATH . '/app/Views/layout/rodape.php'; ?>

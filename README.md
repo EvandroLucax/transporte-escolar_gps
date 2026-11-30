@@ -1,90 +1,52 @@
 # Transporte Escolar Inteligente 🚌
 
-Projeto acadêmico de consulta de rotas, pontos de embarque e previsão **simulada** de chegada do transporte escolar.
+Aplicação acadêmica em PHP, MySQL/MariaDB e JavaScript para consultar o transporte escolar, organizar os cadastros e conversar na sala de cada rota. As telas HTML seguem as 16 pranchas de `docs/concepts/`. O acompanhamento usa os registros do banco para simular chegadas.
 
-Esta branch reúne as responsabilidades de **Lucas** (acompanhamento e integração da simulação com os dados) e **Thiago** (banco de dados e Models). Os commits usam a identidade Git configurada de quem realizou a integração.
+## Começar
 
-## O que está disponível
+1. Clone o repositório e abra a raiz que contém `index.php` no VS Code.
+2. Inicie o banco, crie a base `transporte_escolar` e ajuste sua cópia de `config/database.local.php`.
+3. Rode `php scripts/instalar.php --exemplos` para preparar as tabelas e os exemplos fictícios. Em uma instalação existente, rode `php scripts/instalar.php`.
+4. Rode `php scripts/criar-usuario.php`, escolha o perfil `gestao` e defina seu próprio login.
+5. No XAMPP, abra o portal em [localhost/transporte-escolar](http://localhost/transporte-escolar/). Com o PHP no terminal, rode `php -S 127.0.0.1:8080 scripts/servidor.php` e abra [127.0.0.1:8080](http://127.0.0.1:8080/).
 
-- Banco MariaDB com rotas, pontos e ônibus relacionados por chaves estrangeiras.
-- Dados fictícios iniciais: três rotas, doze pontos e seis ônibus.
-- Models PHP com PDO para consultar, cadastrar, editar, excluir e validar os registros.
-- Acompanhamento que consulta o banco, permite escolher rota e ponto e apresenta um circuito esquemático.
-- Previsão individual por ônibus, próxima chegada, pausa, retomada e reinício.
-- Tratamento de ausência de rotas, pontos e ônibus e de falha de conexão.
+O guia inclui os comandos com o caminho completo do PHP do XAMPP, a porta 3307, instalação em Linux/macOS e atualização de uma base existente. [Instalação em outra máquina](docs/INSTALACAO.md)
 
-As telas de cadastro, o processamento HTTP desses formulários e o layout compartilhado serão integrados às partes de Daniel e Paulo. O módulo possui uma entrada própria, `acompanhamento.php`, para ser testado antes dessa integração. A demonstração estática anterior em `src/`, `css/` e `js/` permanece disponível e não consulta o banco.
+## O que cada pessoa pode fazer
 
-## Tecnologias
-
-PHP 8.0 ou superior, MariaDB, PDO MySQL, HTML, CSS, JavaScript e Bootstrap. O projeto usa MVC próprio, sem framework PHP. A tela carrega Bootstrap pela CDN e possui CSS local para continuar utilizável sem conexão. O layout compartilhado será integrado pela equipe responsável pelas telas.
-
-## Executar no XAMPP
-
-1. Coloque os arquivos do repositório em `C:\xampp\htdocs\transporte-escolar`.
-2. Inicie Apache e MySQL no painel do XAMPP.
-3. No phpMyAdmin, importe `database/schema.sql`. Ele cria o banco `transporte_escolar` e as tabelas sem apagar registros existentes.
-4. Importe `database/seed.sql` **uma única vez em um banco novo** para adicionar os dados fictícios.
-5. Confira `config/database.example.php`: padrão `127.0.0.1`, porta `3306`, usuário `root`, senha vazia. Se necessário, copie para `config/database.local.php` e ajuste a cópia, ignorada pelo Git.
-6. Acesse [o acompanhamento no XAMPP](http://localhost/transporte-escolar/acompanhamento.php).
-
-O PHP precisa das extensões `pdo_mysql` e `mbstring`. Abrir o arquivo PHP por duplo clique não executa o sistema.
-
-Como alternativa ao Apache, com o banco configurado e iniciado, execute na raiz do repositório:
-
-```powershell
-& "C:\xampp\php\php.exe" -S 127.0.0.1:8080
-```
-
-Abra [o acompanhamento no servidor de desenvolvimento](http://127.0.0.1:8080/acompanhamento.php).
-
-## Organização e integração
-
-| Caminho | Responsabilidade |
+| Acesso | Recursos |
 |---|---|
-| `database/` | Estrutura relacional e dados fictícios |
-| `config/` | Exemplo de configuração e substituição local |
-| `app/Core/` | Conexão PDO e erros de validação |
-| `app/Models/` | Consultas, persistência e regras dos dados |
-| `app/Controllers/AcompanhamentoController.php` | Consulta dos Models para o acompanhamento |
-| `app/Views/acompanhamento.php` | Tela específica do acompanhamento |
-| `assets/` | Estilo local e simulação |
-| `acompanhamento.php` | Entrada HTTP do módulo |
-| `tests/` | Verificações de Models, integração e simulação |
+| Visitante | Início, contadores, listas de rotas, pontos e ônibus, acompanhamento com escolha de ponto, pausa e reinício |
+| Gestão | Criar, consultar, editar e excluir rotas, pontos, ônibus, veículos, motoristas e alunos. Participar das salas de todas as rotas e fixar avisos |
+| Motorista | Consultar o transporte, conversar e fixar avisos na sala da rota do seu cadastro |
+| Aluno | Consultar o transporte, ler avisos e enviar mensagens na sala da rota do seu ponto de embarque |
 
-As orientações dos cadastros estão em [docs/BANCO.md](docs/BANCO.md). O contrato do acompanhamento e seus limites estão em [docs/ACOMPANHAMENTO.md](docs/ACOMPANHAMENTO.md).
+As telas de formulário preservam os valores quando há erros. A exclusão exige confirmação e respeita os vínculos no banco. A previsão é fictícia, calculada no navegador, e o cadastro ampliado compartilha a frota do acompanhamento.
 
-## Simulação
+## Estrutura
 
-Os registros são consultados no banco a cada carregamento da página. A ordem cadastrada define a sequência dos pontos; a duração da rota define uma volta. Os ônibus se distribuem pelo circuito e avançam com velocidade fictícia constante: um segundo real equivale a quinze segundos simulados.
-
-A previsão é arredondada para cima em minutos e indica **No ponto** na chegada. Depois da passagem, considera a próxima volta. Trocar a rota reinicia o relógio; trocar o ponto atualiza as previsões. Pausar preserva a posição e reiniciar retoma do início.
-
-O circuito não tem escala geográfica. Não há GPS, trânsito real ou sincronização de posições entre dispositivos.
-
-## Verificações automatizadas
-
-Na raiz do repositório:
-
-```powershell
-& "C:\xampp\php\php.exe" tests/models.php
-& "C:\xampp\php\php.exe" tests/acompanhamento.php
-node tests/simulacao.cjs
-```
-
-Os testes PHP usam SQLite isolado e precisam de `pdo_sqlite`, além das extensões da aplicação. Node.js é necessário apenas para o teste JavaScript. A validação com MariaDB é descrita em `docs/BANCO.md`.
-
-Na conferência manual, selecione outra rota e outro ponto, teste pausa, retomada e reinício, confira a versão móvel e as mensagens de rotas sem pontos ou ônibus.
-
-## Trabalho em grupo
-
-| Integrante | Responsabilidade |
+| Pasta ou arquivo | Função |
 |---|---|
-| Lucas | Acompanhamento dos ônibus e integração da simulação com os dados |
-| Daniel | Telas, Bootstrap e cabeçalho/menu/rodapé compartilhados |
-| Thiago | Banco de dados e Models |
-| Paulo | Controllers dos cadastros, formulários e validações HTTP |
+| `index.php`, `acompanhamento.php` | Entradas HTTP do portal e da simulação |
+| `app/Controllers/` | Ações HTTP, acesso e navegação entre telas |
+| `app/Models/` | Conexão PDO, consultas, validações e transações |
+| `app/Core/`, `app/bootstrap.php` | Sessão, CSRF, erros, escape de HTML e carregamento de classes |
+| `app/Views/` | Páginas HTML renderizadas pelo PHP e layout compartilhado |
+| `assets/` | CSS, JavaScript e ilustrações locais |
+| `config/` | Configuração de exemplo e descrição dos campos de cada cadastro |
+| `database/`, `scripts/` | SQL, instalação e criação de contas por terminal |
+| `docs/concepts/`, `docs/` | Originais editáveis, PNGs e guias técnicos |
+| `tests/` | Testes PHP e JavaScript |
+| `src/`, `css/`, `js/` | Demonstração estática inicial |
 
-Repositório: [silvaruok62/transporte-escolar](https://github.com/silvaruok62/transporte-escolar).
+## Guias da equipe
 
-Cada integrante deve registrar suas contribuições reais. A divisão de responsabilidades não atribui autoria de commits a outra pessoa.
+- Prepare e verifique o ambiente. [Instalação](docs/INSTALACAO.md)
+- Entenda o percurso de uma requisição, as relações da frota e a ordem dos cadastros. [Backend](docs/BACKEND.md) · [Banco e Models](docs/BANCO.md)
+- Localize a implementação de cada prancha. [Mapa das telas](docs/TELAS.md) · [Simulação](docs/ACOMPANHAMENTO.md)
+- Desenvolva em uma branch, teste e envie sua revisão. [Contribuição](CONTRIBUTING.md) · [Guia de Git](docs/GIT.md)
+- Cuide das credenciais e dos dados fictícios e saiba como comunicar um problema. [Segurança](SECURITY.md)
+
+## Equipe
+
+Lucas Almeida · Daniel Carvalho · Thiago Costa · Paulo André. A autoria das mudanças acompanha as contribuições registradas no Git. [Repositório do grupo](https://github.com/silvaruok62/transporte-escolar)

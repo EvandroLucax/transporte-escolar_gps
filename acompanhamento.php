@@ -3,7 +3,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/app/bootstrap.php';
 
-// Entrada independente até a integração com o roteador e o layout do grupo.
+require_once ROOT_PATH . '/app/Core/web.php';
+sessao();
+$user = null;
 header('Content-Type: text/html; charset=UTF-8');
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $databaseError = false;
@@ -17,7 +19,9 @@ if ($methodError) {
     header('Allow: GET, HEAD');
 } else {
     try {
-        $response = (new AcompanhamentoController(Database::connect()))->index($_GET);
+        $db = Database::connect();
+        if (isset($_SESSION['uid'])) { $user = (new Usuario($db))->perfil((int)$_SESSION['uid']); }
+        $response = (new AcompanhamentoController($db))->index($_GET);
         $rotas = $response['data']['rotas'];
         $rotaId = $response['data']['rotaId'];
         $dados = $response['data']['dados'];

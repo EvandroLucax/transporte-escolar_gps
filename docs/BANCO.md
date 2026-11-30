@@ -4,11 +4,7 @@ O módulo usa PHP 8+, PDO MySQL e MariaDB (XAMPP). Habilite também a extensão 
 
 ## Instalação no XAMPP
 
-1. Inicie Apache e MySQL no painel do XAMPP.
-2. No phpMyAdmin, importe `database/schema.sql`. O script cria o banco `transporte_escolar` e as tabelas se ainda não existirem; não apaga registros nem atualiza estruturas antigas.
-3. Em um banco recém-criado, importe `database/seed.sql` uma única vez. São três rotas fictícias, quatro pontos e dois ônibus por rota. Não reimporte o seed em um banco que a equipe já editou.
-4. A configuração padrão está em `config/database.example.php`: host `127.0.0.1`, porta `3306`, banco `transporte_escolar`, usuário `root` e senha vazia.
-5. Se necessário, copie esse arquivo para `config/database.local.php` e ajuste somente a cópia. Esse arquivo é ignorado pelo Git.
+Siga a instalação completa, inclusive a criação das tabelas adicionais e da conta de gestão. A conexão fica em `app/Models/Database.php` e usa PDO com UTF-8. [Instalação por máquina](INSTALACAO.md)
 
 O banco deve usar InnoDB e `utf8mb4`. As chaves estrangeiras impedem registros sem rota e bloqueiam a exclusão de uma rota que possui vínculos. O esquema usa a collation `utf8mb4_unicode_ci`; portanto códigos de ônibus que diferem apenas em maiúsculas e minúsculas também conflitam.
 
@@ -71,4 +67,16 @@ $env:TEST_DB_PASSWORD = ''
 
 Esse teste exige um nome novo com prefixo `transporte_escolar_test_`, recusa bancos já existentes e não usa a configuração da aplicação. Ele adapta somente o nome do banco dos scripts em memória, importa sua estrutura e dados, verifica as chaves, `CHECK`, unicidade conforme a collation e os Models, e remove o banco que criou ao terminar. O usuário de teste precisa poder criar e remover esse banco. A conferência da tela completa no XAMPP continua necessária.
 
-Login, motoristas, alunos, avisos e cadastro ampliado de veículos pertencem aos protótipos futuros; não fazem parte destas três tabelas.
+## Tabelas do portal
+
+Depois das tabelas de transporte, o instalador aplica `database/portal.sql` ao banco selecionado.
+
+| Tabela | Papel e vínculos |
+|---|---|
+| `motoristas` | CNH e e-mail únicos. A chave composta assegura que o ônibus atribuído pertence à mesma rota |
+| `veiculos` | Detalhes da placa, modelo, ano, tipo e situação. A chave primária é o ID do ônibus |
+| `alunos` | Matrícula única, escola, turma, contato e ponto de embarque. O ponto determina a rota |
+| `usuarios` | E-mail único, hash de senha e perfil. O acesso do aluno ou motorista se vincula a exatamente um cadastro |
+| `mensagens` | Texto e autor por rota. Uma chave única permite no máximo um aviso fixado por rota |
+
+A exclusão de um registro com referências pode retornar um erro de integridade. A camada HTTP apresenta uma mensagem recuperável. Para transferir o responsável de um veículo ampliado, edite a ficha de veículo. Uma rota com histórico de conversa permanece referenciada pelas mensagens. [Fluxos do backend](BACKEND.md)

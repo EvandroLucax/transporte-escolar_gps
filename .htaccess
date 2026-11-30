@@ -1,0 +1,5 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule "(^|/)[.]" - [F]
+RewriteRule ^(?:config|app|database|tests|scripts|backups|node_modules)(?:/|$) - [F,NC]

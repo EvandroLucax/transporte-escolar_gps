@@ -1,8 +1,8 @@
 # Legendas para as figuras
 
-Protótipos das telas do Transporte Escolar Inteligente. A tela de login, a sala do motorista e os novos cadastros de veículo, motorista e aluno são propostas visuais. Essas funcionalidades ainda não estão implementadas no backend PHP.
+Protótipos das telas do Transporte Escolar Inteligente. As figuras registram a etapa de concepção. Consulte o [mapa das telas implementadas](../../TELAS.md) para reproduzi-las na aplicação PHP.
 
-Figura 1 – Tela de login (funcionalidade planejada).
+Figura 1 – Tela de login.
 Arquivo: 00-login.png
 
 Figura 2 – Página inicial do sistema.

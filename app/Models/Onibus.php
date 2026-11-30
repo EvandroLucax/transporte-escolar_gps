@@ -8,7 +8,8 @@ final class Onibus extends CatalogModel {
             JOIN rotas r ON r.id = o.rota_id ORDER BY o.codigo')->fetchAll(PDO::FETCH_ASSOC);
     }
     public function forRoute(int $routeId): array {
-        $statement = $this->db->prepare('SELECT * FROM onibus WHERE rota_id = ? ORDER BY codigo, id');
+        $statement = $this->db->prepare('SELECT o.* FROM onibus o LEFT JOIN veiculos v ON v.id=o.id
+            WHERE o.rota_id=? AND (v.id IS NULL OR v.situacao=\'Ativo\') ORDER BY o.codigo,o.id');
         $statement->execute([$routeId]);
         return $statement->fetchAll(PDO::FETCH_ASSOC);
     }

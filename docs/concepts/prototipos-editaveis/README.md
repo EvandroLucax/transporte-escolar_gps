@@ -1,10 +1,10 @@
 # Protótipos das telas
 
-## Login (funcionalidade planejada)
+## Login
 
 ![Protótipo da tela de login](00-login.svg)
 
-O login representa uma proposta visual. A autenticação ainda não está implementada na aplicação PHP.
+Esta pasta conserva os desenhos originais. O portal PHP implementa a autenticação por sessão. [Telas e caminhos da aplicação](../../TELAS.md)
 
 Depois de baixar o projeto, abra [index.html](index.html) para explorar a galeria. Os botões principais das imagens possuem links entre as telas. No GitHub, as imagens estão abaixo.
 
@@ -44,7 +44,7 @@ Depois de baixar o projeto, abra [index.html](index.html) para explorar a galeri
 
 ## Ampliação dos protótipos
 
-Estas quatro telas representam funcionalidades planejadas, ainda sem implementação no backend PHP.
+Estas quatro telas foram desenhadas como ampliação do escopo inicial e já contam com formulários e persistência no portal PHP.
 
 ![Sala do motorista com conversas e publicação de avisos](12-sala-motorista.svg)
 
@@ -64,4 +64,4 @@ Cadastro e edição compartilham campos; a edição preenche os dados existentes
 
 Arquivo editável: [navegacao.drawio](navegacao.drawio). Abra em https://app.diagrams.net usando Arquivo → Abrir de → Dispositivo.
 
-Para regenerar os SVGs, execute python scripts/gerar_prototipos.py.
+Os SVGs podem ser abertos em um editor vetorial.

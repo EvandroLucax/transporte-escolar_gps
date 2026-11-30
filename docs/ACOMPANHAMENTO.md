@@ -7,10 +7,10 @@ Após configurar o banco conforme [BANCO.md](BANCO.md), coloque a pasta do proje
 Para usar o servidor de desenvolvimento do PHP na raiz do projeto:
 
 ```powershell
-& 'C:\xampp\php\php.exe' -S 127.0.0.1:8080
+& 'C:\xampp\php\php.exe' -S 127.0.0.1:8080 scripts/servidor.php
 ```
 
-Abra `http://127.0.0.1:8080/acompanhamento.php`. O MariaDB precisa estar iniciado e configurado. O Bootstrap é carregado por CDN; o CSS específico mantém a página utilizável sem a CDN.
+Abra `http://127.0.0.1:8080/acompanhamento.php`. O MariaDB precisa estar iniciado e configurado. Os estilos e scripts do acompanhamento são servidos pela própria aplicação.
 
 ## Fluxo e dados
 
@@ -31,11 +31,9 @@ O motor em `assets/js/simulacao-core.js` concentra posições, previsão e reló
 
 O circuito não tem escala geográfica nem GPS. A simulação ocorre separadamente no navegador de cada pessoa e não representa a localização de um ônibus real.
 
-## Integração com o restante do grupo
+## Integração com o portal
 
-O arquivo `acompanhamento.php` é um ponto de entrada provisório para demonstrar e testar esta contribuição. Para integrar ao roteador de Paulo, chame `AcompanhamentoController::index($_GET)` e passe `data` à View. A View atual contém o documento HTML completo e os estilos específicos; Daniel pode integrar seu conteúdo principal ao layout compartilhado, mantendo os IDs dos controles, o bloco `tracking-data` e a ordem de carregamento dos dois scripts. Ajuste a ação do formulário `route-form` à URL usada pelo roteador.
-
-Essa contribuição não cria telas ou Controllers de cadastro, autenticação ou avisos. Os Models estão disponíveis para os Controllers dos cadastros.
+O menu **Acompanhar** e a URL direta usam o mesmo Controller e o layout compartilhado. Os IDs dos controles, o JSON de `tracking-data` e a ordem dos dois scripts mantêm o contrato da simulação. A escolha da rota recarrega os dados. Ônibus simplificados e veículos ampliados ativos entram nas previsões. Veículos em manutenção ou inativos ficam fora do circuito.
 
 ## Verificações
 
