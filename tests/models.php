@@ -29,6 +29,7 @@ CREATE TABLE onibus (
     capacidade INTEGER NOT NULL CHECK (capacidade BETWEEN 1 AND 100),
     rota_id INTEGER NOT NULL REFERENCES rotas(id) ON DELETE RESTRICT
 )');
+$db->exec('CREATE TABLE veiculos (id INTEGER PRIMARY KEY REFERENCES onibus(id), situacao TEXT NOT NULL)');
 $seed = preg_replace('/^USE transporte_escolar;\s*$/m', '', file_get_contents(ROOT_PATH . '/database/seed.sql'));
 $db->exec($seed);
 $checks = 0;

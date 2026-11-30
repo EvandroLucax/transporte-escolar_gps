@@ -67,6 +67,10 @@ try {
     $tableNames = $db->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
     sort($tableNames);
     check($tableNames === ['onibus', 'pontos', 'rotas'], 'as três tabelas foram criadas');
+    $portal = preg_replace('/^--.*$/m', '', file_get_contents(ROOT_PATH . '/database/portal.sql'));
+    foreach (explode(';', $portal) as $sql) {
+        if (trim($sql) !== '') { $db->query($sql)->closeCursor(); }
+    }
     foreach ($rotas->all() as $rota) {
         check((int) $rota['total_pontos'] === 4 && (int) $rota['total_onibus'] === 2, 'relacionamentos da rota ' . $rota['id']);
         check(array_map('intval', array_column($pontos->forRoute((int) $rota['id']), 'ordem')) === [1, 2, 3, 4], 'ordem de pontos da rota ' . $rota['id']);
