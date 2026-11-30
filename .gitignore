@@ -4,3 +4,7 @@
 /outputs/
 /tests/.tmp/
 *.log
+/.vscode/settings.json
+/.env.*
+!/.env.example
+/backups/

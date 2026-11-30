@@ -28,7 +28,22 @@ final class Motorista extends CadastroPessoa {
             $bus = (new Onibus($this->db))->find($onibus_id ?? 0);
             if (!$bus || (int)$bus['rota_id'] !== $rota_id) { $errors['onibus_id']='Escolha um veículo desta rota.'; }
         }
+        if ($id) {
+            $atual=$this->find($id);
+            $anterior=(int)($atual['onibus_id'] ?? 0);
+            if ($anterior && $anterior!==$onibus_id && (new Veiculo($this->db))->find($anterior)) {
+                $errors['onibus_id']='Altere primeiro o responsável no cadastro ampliado do veículo.';
+            }
+        }
         if ($errors) { throw new ValidationException($errors); }
         return compact('nome','telefone','email','cnh','categoria','validade','rota_id','onibus_id');
+    }
+    public function delete(int $id): void {
+        $motorista=$this->find($id);
+        $veiculo=(int)($motorista['onibus_id'] ?? 0);
+        if ($veiculo && (new Veiculo($this->db))->find($veiculo)) {
+            throw new ValidationException(['geral'=>'Transfira o veículo para outro motorista antes de excluir.']);
+        }
+        parent::delete($id);
     }
 }
