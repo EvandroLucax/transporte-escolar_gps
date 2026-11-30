@@ -12,6 +12,7 @@ function senha_terminal(bool $terminal): string {
     fwrite(STDOUT, 'Senha (12 a 72 bytes): ');
     if (PHP_OS_FAMILY === 'Windows') {
         $script = <<<'POWERSHELL'
+$ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $segredo = [Security.SecureString]::new()
 while ($true) {

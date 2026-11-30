@@ -11,7 +11,7 @@ $db->exec('CREATE TABLE rotas (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT N
 CREATE TABLE pontos (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, referencia TEXT NOT NULL DEFAULT "", ordem INTEGER NOT NULL, rota_id INTEGER NOT NULL REFERENCES rotas(id) ON DELETE RESTRICT, UNIQUE(rota_id, ordem));
 CREATE TABLE onibus (id INTEGER PRIMARY KEY AUTOINCREMENT, codigo TEXT NOT NULL UNIQUE, capacidade INTEGER NOT NULL, rota_id INTEGER NOT NULL REFERENCES rotas(id) ON DELETE RESTRICT)');
 $db->exec('CREATE TABLE veiculos (id INTEGER PRIMARY KEY REFERENCES onibus(id), situacao TEXT NOT NULL)');
-$seed = preg_replace('/^USE transporte_escolar;$/m', '', file_get_contents(ROOT_PATH . '/database/seed.sql'));
+$seed = preg_replace('/^USE transporte_escolar;\r?$/m', '', file_get_contents(ROOT_PATH . '/database/seed.sql'));
 $db->exec($seed);
 $checks = 0;
 function check(bool $condition, string $label): void {
