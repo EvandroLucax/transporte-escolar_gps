@@ -10,7 +10,7 @@ Aplicação acadêmica em PHP, MySQL/MariaDB e JavaScript para consultar o trans
 4. Rode `php scripts/criar-usuario.php`, escolha o perfil `gestao` e defina seu próprio login.
 5. No XAMPP, abra o portal em [localhost/transporte-escolar](http://localhost/transporte-escolar/). Com o PHP no terminal, rode `php -S 127.0.0.1:8080 scripts/servidor.php` e abra [127.0.0.1:8080](http://127.0.0.1:8080/).
 
-O guia inclui os comandos com o caminho completo do PHP do XAMPP, a porta 3307, instalação em Linux/macOS e atualização de uma base existente. [Instalação em outra máquina](docs/INSTALACAO.md)
+Começando agora? Siga o [guia iniciante do banco local e das páginas](docs/GUIA_INICIANTE_BANCO_LOCAL.md). O [guia completo de instalação](docs/INSTALACAO.md) inclui os comandos com o caminho completo do PHP do XAMPP, a porta 3307, instalação em Linux/macOS e atualização de uma base existente.
 
 ## O que cada pessoa pode fazer
 

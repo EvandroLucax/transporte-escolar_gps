@@ -122,9 +122,12 @@ input[aria-invalid],select[aria-invalid] { border-color:#a13728; }
 .pular:focus { top:8px; }
 .tracking-container.wrap { max-width:1320px; padding-inline:0; }
 .tracking-grid { grid-template-columns:minmax(260px,25.75%) minmax(0,1fr); }
+@media(max-width:900px) {
+    .tracking-grid { grid-template-columns:1fr; }
+}
 @media(max-width:880px) {
     .nav a { flex:none; }
-    .form-layout,.tracking-grid { grid-template-columns:1fr; }
+    .form-layout { grid-template-columns:1fr; }
     .login-art,.login-form { padding:24px; }
     .sala-layout { grid-template-columns:205px minmax(0,1fr); }
     .site-footer .wrap { align-items:start; }
