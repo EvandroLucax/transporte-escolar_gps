@@ -50,3 +50,9 @@ As telas de formulário preservam os valores quando há erros. A exclusão exige
 ## Equipe
 
 Lucas Almeida · Daniel Carvalho · Thiago Costa · Paulo André. A autoria das mudanças acompanha as contribuições registradas no Git. [Repositório do grupo](https://github.com/silvaruok62/transporte-escolar)
+
+Equipe 2 – Desenvolvimento e melhorias do sistema
+
+Função: Desenvolvimento e aprimoramento das funcionalidades do Transporte Escolar Inteligente (TEI), com foco no acompanhamento dos ônibus, integração dos dados de motoristas e veículos, cadastro e exibição de fotos dos motoristas e melhorias na interface do sistema.
+
+Integrantes: Chirstiano Caragiu, Evandro, Davi, Fabricio
