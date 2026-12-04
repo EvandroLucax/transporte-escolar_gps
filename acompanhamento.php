@@ -5,7 +5,7 @@ require __DIR__ . '/app/bootstrap.php';
 
 require_once ROOT_PATH . '/app/Core/web.php';
 sessao();
-$user = null;
+$user = $_SESSION['demo_user'] ?? null;
 header('Content-Type: text/html; charset=UTF-8');
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $databaseError = false;
@@ -20,7 +20,11 @@ if ($methodError) {
 } else {
     try {
         $db = Database::connect();
-        if (isset($_SESSION['uid'])) { $user = (new Usuario($db))->perfil((int)$_SESSION['uid']); }
+        if (isset($_SESSION['demo_user'])) {
+            $user = $_SESSION['demo_user'];
+        } elseif (isset($_SESSION['uid'])) {
+            $user = (new Usuario($db))->perfil((int)$_SESSION['uid']);
+        }
         $response = (new AcompanhamentoController($db))->index($_GET);
         $rotas = $response['data']['rotas'];
         $rotaId = $response['data']['rotaId'];

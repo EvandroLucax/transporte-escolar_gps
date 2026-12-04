@@ -16,8 +16,9 @@ function sessao(): void {
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: same-origin');
-    header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
-}
+   header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tiles.stadiamaps.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    header("Referrer-Policy: origin-when-cross-origin");
+   }
 function url_tei(string $pagina='inicio',array $params=[]): string {
     if ($pagina==='acompanhar') { return 'acompanhamento.php' . ($params ? '?' . http_build_query($params) : ''); }
     return 'index.php?' . http_build_query(['p'=>$pagina]+$params);
