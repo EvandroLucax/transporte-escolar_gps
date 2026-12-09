@@ -46,7 +46,7 @@ require ROOT_PATH . '/app/Views/layout/topo.php';
                 <select id="route" name="rota">
                     <?php foreach ($rotas as $rota): ?>
                         <option value="<?= e((string) $rota['id']) ?>" <?= (int) $rota['id'] === (int) $rotaId ? 'selected' : '' ?>>
-                            <?= e($rota['nome'] . ' · ' . $rota['regiao']) ?>
+                            <?= e($rota['nome']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>

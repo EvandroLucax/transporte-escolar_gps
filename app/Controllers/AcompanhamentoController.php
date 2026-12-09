@@ -14,30 +14,43 @@ final class AcompanhamentoController
     public function index(array $query): array
     {
         $rotas = (new Rota($this->db))->all();
+
         $rotaId = positive_id($query['rota'] ?? null);
-        $ids = array_map(static fn(array $rota): int => (int) $rota['id'], $rotas);
+
+        $ids = array_map(
+            static fn(array $rota): int => (int) $rota['id'],
+            $rotas
+        );
+
         if (!in_array($rotaId, $ids, true)) {
             $rotaId = $ids[0] ?? 0;
         }
 
         $dados = [];
+
         foreach ($rotas as $rota) {
-            if ((int) $rota['id'] !== $rotaId) {
-                continue;
-            }
+            $id = (int) $rota['id'];
+
             $dados[] = [
-                'id' => $rotaId,
+                'id' => $id,
                 'nome' => $rota['nome'],
                 'regiao' => $rota['regiao'],
-                'duracao' => (int) $rota['duracao_min'],
-                'pontos' => (new Ponto($this->db))->forRoute($rotaId),
-                'onibus' => (new Onibus($this->db))->forRoute($rotaId),
+                'origem' => $rota['origem'] ?? '',
+                'destino' => $rota['destino'] ?? '',
+                'sentido' => $rota['sentido'] ?? '',
+                'duracao_min' => (int) $rota['duracao_min'],
+                'pontos' => (new Ponto($this->db))->forRoute($id),
+                'onibus' => (new Onibus($this->db))->forRoute($id),
             ];
         }
 
         return [
             'view' => 'acompanhamento',
-            'data' => ['rotas' => $rotas, 'rotaId' => $rotaId, 'dados' => $dados],
+            'data' => [
+                'rotas' => $rotas,
+                'rotaId' => $rotaId,
+                'dados' => $dados,
+            ],
         ];
     }
 }

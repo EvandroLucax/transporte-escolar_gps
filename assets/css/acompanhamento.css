@@ -1,3 +1,4 @@
+
 .tei-oculto {
   display: none !important;
 }
@@ -172,10 +173,66 @@
 }
 
 #tr-mapa {
-    display: block;
-    width: 100%;
-    height: 450px;
-    min-height: 350px;
-    position: relative;
-    z-index: 1;
+  display: block;
+  width: 100%;
+  height: 450px;
+  min-height: 350px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Marcador personalizado do ônibus. */
+.tei-onibus-marker {
+  background: transparent;
+  border: 0;
+}
+
+.tei-onibus-marker span {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #7c3aed;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 28%);
+  font-size: 21px;
+  line-height: 1;
+}
+
+/* Aparência dos balões de informação do mapa. */
+#tr-mapa .leaflet-popup-content-wrapper {
+  border-radius: 10px;
+}
+
+#tr-mapa .leaflet-popup-content {
+  color: #143d2b;
+  font-weight: 600;
+}
+
+/* Ajustes para telas menores. */
+@media (max-width: 600px) {
+  .tei-card-topo,
+  .tei-card-corpo {
+    padding: 16px;
+  }
+
+  .tei-hora-grande {
+    font-size: 2rem;
+  }
+
+  .tei-mapa-box {
+    margin: 0 10px;
+  }
+
+  #tr-mapa {
+    height: 350px;
+    min-height: 300px;
+  }
+
+  .tei-tr-rodape {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
 }
